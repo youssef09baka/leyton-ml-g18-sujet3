@@ -9,6 +9,7 @@ models/
 *.bin
 *.pt
 *.onnx
+*.db
 .cache/
 .DS_Store
 .vscode/

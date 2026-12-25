@@ -1,0 +1,28 @@
+# Collecte / Parsing
+requests
+feedparser
+beautifulsoup4
+python-dotenv
+
+# Base & Data
+pandas
+numpy
+
+# ML / NLP / Embeddings
+scikit-learn
+xgboost
+torch
+transformers
+sentence-transformers
+
+# Explicabilité
+shap
+
+# Dashboard & visualisation
+streamlit
+matplotlib
+seaborn
+jinja2
+
+# Tests / Qualité
+pytest

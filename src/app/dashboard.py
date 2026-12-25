@@ -99,6 +99,16 @@ def _afficher_alertes(
             else:
                 st.warning("Lien source indisponible ; provenance à vérifier.")
 
+            st.markdown("**Passage source exact**")
+            texte_cite = alerte["texte_cite"]
+            if pd.notna(texte_cite) and str(texte_cite).strip():
+                citation = "\n".join(
+                    f"> {ligne}" for ligne in str(texte_cite).splitlines()
+                )
+                st.markdown(citation)
+            else:
+                st.error("Passage source exact indisponible ; alerte à vérifier.")
+
             profils = alerte["consultants_cibles"]
             affichage_profils = ", ".join(profils) if profils else "Aucun"
             st.markdown(f"**Profils ciblés :** {affichage_profils}")

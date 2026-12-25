@@ -39,6 +39,7 @@ def _creer_base_minimale(chemin: Path) -> None:
                 classe_criticite TEXT NOT NULL,
                 score_criticite REAL,
                 explication TEXT,
+                texte_cite TEXT NOT NULL,
                 FOREIGN KEY(changement_id) REFERENCES changements(id),
                 FOREIGN KEY(consultant_id) REFERENCES consultants(id)
             );
@@ -50,14 +51,15 @@ def _creer_base_minimale(chemin: Path) -> None:
             INSERT INTO changements
                 (id, document_id, texte_avant, texte_apres)
             VALUES
-                (20, 10, 'Texte avant fictif', 'Texte après fictif');
+                (20, 10, 'Texte avant fictif', 'Passage source exact fictif');
             INSERT INTO consultants (id, code_profil)
             VALUES (30, 'CIR_IT_IA');
             INSERT INTO alertes
                 (id, changement_id, consultant_id, classe_criticite,
-                 score_criticite, explication)
+                 score_criticite, explication, texte_cite)
             VALUES
-                (40, 20, 30, 'Critique', 0.9, 'Résumé depuis SQLite');
+                (40, 20, 30, 'Critique', 0.9, 'Résumé depuis SQLite',
+                 'Passage source exact fictif');
             """
         )
         connexion.commit()
@@ -72,6 +74,17 @@ def test_base_absente_utilise_le_jeu_de_demo(tmp_path: Path) -> None:
     assert source_sqlite is False
     assert len(alertes) == 8
     assert alertes["donnees_demo"].all()
+    assert alertes["texte_cite"].notna().all()
+    assert alertes["texte_cite"].str.strip().ne("").all()
+    assert alertes["texte_cite"].str.contains(
+        "fictif|EXEMPLE", case=False, regex=True
+    ).all()
+    assert all(
+        citation in texte_apres
+        for citation, texte_apres in zip(
+            alertes["texte_cite"], alertes["texte_apres"]
+        )
+    )
     assert all(
         str(url).startswith("https://example.invalid/")
         for url in alertes["url"]
@@ -100,6 +113,8 @@ def test_charge_les_alertes_depuis_une_base_temporaire(tmp_path: Path) -> None:
     assert alerte["titre"] == "Alerte de test"
     assert alerte["source"] == "BOFIP"
     assert alerte["date_publication"] == "2026-12-01"
+    assert alerte["texte_cite"] == "Passage source exact fictif"
+    assert str(alerte["texte_cite"]).strip()
     assert alerte["consultants_cibles"] == ["CIR_IT_IA"]
     assert alerte["resume_changement"] == "Résumé depuis SQLite"
     assert not bool(alerte["donnees_demo"])

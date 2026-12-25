@@ -1,0 +1,187 @@
+{
+  "avertissement": "Corpus entièrement fictif destiné aux tests. Les textes, dates, références, chiffres, critères, délais et effets juridiques sont purement illustratifs et ne décrivent pas le droit applicable. Ne pas les utiliser pour une décision fiscale.",
+  "exemples": [
+    {
+      "source": "BOFIP",
+      "titre": "Exemple fictif — évolution d'un critère de qualification des travaux",
+      "url": "https://example.invalid/bofip/critere-travaux-01",
+      "date_publication": "2025-02-14",
+      "texte_avant": "Exemple fictif : les travaux sont retenus lorsque le projet satisfait au critère de nouveauté décrit dans cette notice.",
+      "texte_apres": "Exemple fictif : les travaux sont retenus lorsque le projet satisfait aux critères de nouveauté et d'incertitude technique décrits dans cette notice. Modification simulée, sans portée juridique réelle.",
+      "texte_cite": "Exemple fictif : les travaux sont retenus lorsque le projet satisfait aux critères de nouveauté et d'incertitude technique décrits dans cette notice. Modification simulée, sans portée juridique réelle.",
+      "fictif": true,
+      "criticite": "Critique",
+      "score_criticite": 0.94,
+      "consultants_cibles": [
+        "CIR_IT_IA",
+        "CIR_BIOTECH_SANTE",
+        "CONTROLE_FISCAL"
+      ]
+    },
+    {
+      "source": "LEGIFRANCE",
+      "titre": "Exemple fictif — délai de dépôt d'une demande",
+      "url": "https://example.invalid/legifrance/delai-demande-02",
+      "date_publication": "2025-03-03",
+      "texte_avant": "Exemple fictif : la demande est transmise dans un délai illustratif de 30 jours à compter de la notification.",
+      "texte_apres": "Exemple fictif : le délai de transmission simulé passe de 30 à 20 jours à compter de la notification. Ces durées sont inventées et ne correspondent à aucune règle réelle.",
+      "texte_cite": "Exemple fictif : le délai de transmission simulé passe de 30 à 20 jours à compter de la notification. Ces durées sont inventées et ne correspondent à aucune règle réelle.",
+      "fictif": true,
+      "criticite": "Critique",
+      "score_criticite": 0.91,
+      "consultants_cibles": [
+        "CONTROLE_FISCAL"
+      ]
+    },
+    {
+      "source": "BOFIP",
+      "titre": "Exemple fictif — changement simulé d'un taux de calcul",
+      "url": "https://example.invalid/bofip/taux-simule-03",
+      "date_publication": "2025-04-08",
+      "texte_avant": "Exemple fictif : le taux illustratif utilisé dans cet exemple est de 12 %.",
+      "texte_apres": "Exemple fictif : le taux illustratif utilisé dans cet exemple est de 14 %. Les deux taux sont inventés uniquement pour simuler un changement de fond.",
+      "texte_cite": "Exemple fictif : le taux illustratif utilisé dans cet exemple est de 14 %. Les deux taux sont inventés uniquement pour simuler un changement de fond.",
+      "fictif": true,
+      "criticite": "Critique",
+      "score_criticite": 0.9,
+      "consultants_cibles": [
+        "CIR_IT_IA",
+        "CIR_BIOTECH_SANTE",
+        "CII_PME",
+        "CONTROLE_FISCAL"
+      ]
+    },
+    {
+      "source": "LEGIFRANCE",
+      "titre": "Exemple fictif — seuil de dépenses dans une règle simulée",
+      "url": "https://example.invalid/legifrance/seuil-depenses-04",
+      "date_publication": "2025-05-19",
+      "texte_avant": "Exemple fictif : la règle simulée s'applique au-delà d'un seuil de 40 000 unités.",
+      "texte_apres": "Exemple fictif : la règle simulée s'applique au-delà d'un seuil de 35 000 unités. Ces montants sont purement inventés et ne reflètent aucun plafond fiscal.",
+      "texte_cite": "Exemple fictif : la règle simulée s'applique au-delà d'un seuil de 35 000 unités. Ces montants sont purement inventés et ne reflètent aucun plafond fiscal.",
+      "fictif": true,
+      "criticite": "Critique",
+      "score_criticite": 0.92,
+      "consultants_cibles": [
+        "CII_PME",
+        "CONTROLE_FISCAL"
+      ]
+    },
+    {
+      "source": "AGENCE",
+      "titre": "Exemple fictif — notice de présentation révisée",
+      "url": "https://example.invalid/agence/notice-presentation-05",
+      "date_publication": "2025-06-02",
+      "texte_avant": "Exemple fictif : la notice présente les principales étapes de préparation du dossier.",
+      "texte_apres": "Exemple fictif : la notice présente les principales étapes de préparation du dossier et ajoute une rubrique de vérification des pièces justificatives.",
+      "texte_cite": "Exemple fictif : la notice présente les principales étapes de préparation du dossier et ajoute une rubrique de vérification des pièces justificatives.",
+      "fictif": true,
+      "criticite": "Important",
+      "score_criticite": 0.86,
+      "consultants_cibles": [
+        "CIR_IT_IA",
+        "CIR_BIOTECH_SANTE",
+        "CII_PME"
+      ]
+    },
+    {
+      "source": "BOFIP",
+      "titre": "Exemple fictif — précision sur la modalité de justification",
+      "url": "https://example.invalid/bofip/modalite-justification-06",
+      "date_publication": "2025-07-11",
+      "texte_avant": "Exemple fictif : les éléments justificatifs sont conservés par l'entreprise.",
+      "texte_apres": "Exemple fictif : les éléments justificatifs sont conservés par l'entreprise et classés par opération pour faciliter leur présentation.",
+      "texte_cite": "Exemple fictif : les éléments justificatifs sont conservés par l'entreprise et classés par opération pour faciliter leur présentation.",
+      "fictif": true,
+      "criticite": "Important",
+      "score_criticite": 0.84,
+      "consultants_cibles": [
+        "CONTROLE_FISCAL",
+        "CIR_IT_IA"
+      ]
+    },
+    {
+      "source": "AGENCE",
+      "titre": "Exemple fictif — formulaire avec champ complémentaire",
+      "url": "https://example.invalid/agence/formulaire-champ-07",
+      "date_publication": "2025-08-21",
+      "texte_avant": "Exemple fictif : le formulaire demande l'identification du projet et de l'entreprise.",
+      "texte_apres": "Exemple fictif : le formulaire demande également une description synthétique des travaux présentés.",
+      "texte_cite": "Exemple fictif : le formulaire demande également une description synthétique des travaux présentés.",
+      "fictif": true,
+      "criticite": "Important",
+      "score_criticite": 0.82,
+      "consultants_cibles": [
+        "CII_PME"
+      ]
+    },
+    {
+      "source": "LEGIFRANCE",
+      "titre": "Exemple fictif — précision méthodologique sur les pièces",
+      "url": "https://example.invalid/legifrance/pieces-methode-08",
+      "date_publication": "2025-09-10",
+      "texte_avant": "Exemple fictif : la documentation décrit les travaux effectués.",
+      "texte_apres": "Exemple fictif : la documentation décrit les travaux effectués et indique, pour chaque pièce, le projet auquel elle se rattache.",
+      "texte_cite": "Exemple fictif : la documentation décrit les travaux effectués et indique, pour chaque pièce, le projet auquel elle se rattache.",
+      "fictif": true,
+      "criticite": "Important",
+      "score_criticite": 0.8,
+      "consultants_cibles": [
+        "CIR_BIOTECH_SANTE",
+        "CONTROLE_FISCAL"
+      ]
+    },
+    {
+      "source": "BOFIP",
+      "titre": "Exemple fictif — correction d'une coquille",
+      "url": "https://example.invalid/bofip/coquille-corrigee-09",
+      "date_publication": "2025-10-06",
+      "texte_avant": "Exemple fictif : les depenses sont présentées dans le tableau récapitulatif.",
+      "texte_apres": "Exemple fictif : les dépenses sont présentées dans le tableau récapitulatif.",
+      "texte_cite": "Exemple fictif : les dépenses sont présentées dans le tableau récapitulatif.",
+      "fictif": true,
+      "criticite": "Bruit",
+      "score_criticite": 0.97,
+      "consultants_cibles": []
+    },
+    {
+      "source": "AGENCE",
+      "titre": "Exemple fictif — reformulation cosmétique",
+      "url": "https://example.invalid/agence/reformulation-10",
+      "date_publication": "2025-10-24",
+      "texte_avant": "Exemple fictif : consultez les informations complémentaires sur le portail.",
+      "texte_apres": "Exemple fictif : retrouvez les informations complémentaires sur le portail.",
+      "texte_cite": "Exemple fictif : retrouvez les informations complémentaires sur le portail.",
+      "fictif": true,
+      "criticite": "Bruit",
+      "score_criticite": 0.96,
+      "consultants_cibles": []
+    },
+    {
+      "source": "LEGIFRANCE",
+      "titre": "Exemple fictif — modification de mise en page",
+      "url": "https://example.invalid/legifrance/mise-en-page-11",
+      "date_publication": "2025-11-12",
+      "texte_avant": "Exemple fictif :\nArticle simulé 1. Le document présente les informations dans un seul paragraphe.",
+      "texte_apres": "Exemple fictif :\n\nArticle simulé 1.\nLe document présente les informations dans un seul paragraphe.",
+      "texte_cite": "Exemple fictif :\n\nArticle simulé 1.\nLe document présente les informations dans un seul paragraphe.",
+      "fictif": true,
+      "criticite": "Bruit",
+      "score_criticite": 0.95,
+      "consultants_cibles": []
+    },
+    {
+      "source": "AGENCE",
+      "titre": "Exemple fictif — harmonisation typographique",
+      "url": "https://example.invalid/agence/typographie-12",
+      "date_publication": "2025-12-04",
+      "texte_avant": "Exemple fictif : le guide est consultable en ligne ; les annexes sont disponibles séparément.",
+      "texte_apres": "Exemple fictif : le guide est consultable en ligne: les annexes sont disponibles séparément.",
+      "texte_cite": "Exemple fictif : le guide est consultable en ligne: les annexes sont disponibles séparément.",
+      "fictif": true,
+      "criticite": "Bruit",
+      "score_criticite": 0.94,
+      "consultants_cibles": []
+    }
+  ]
+}

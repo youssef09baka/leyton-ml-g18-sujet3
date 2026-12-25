@@ -1,0 +1,82 @@
+[
+  {
+    "consultant_id": "CIR_IT_IA",
+    "nom_fictif": "Camille Durand",
+    "pole": "Recherche numérique",
+    "description_metier": "Profil fictif spécialisé dans l'analyse des activités de recherche en informatique, intelligence artificielle, logiciels et données.",
+    "mots_cles_prioritaires": [
+      "intelligence artificielle",
+      "logiciel",
+      "algorithme",
+      "données",
+      "recherche informatique",
+      "prototypes numériques"
+    ],
+    "sources_preferees": [
+      "BOFIP",
+      "LEGIFRANCE",
+      "AGENCE"
+    ],
+    "seuil_criticite_min": "Important"
+  },
+  {
+    "consultant_id": "CIR_BIOTECH_SANTE",
+    "nom_fictif": "Nora Benali",
+    "pole": "Sciences du vivant",
+    "description_metier": "Profil fictif spécialisé dans les travaux de recherche en biotechnologies, santé, dispositifs médicaux et sciences du vivant.",
+    "mots_cles_prioritaires": [
+      "biotechnologie",
+      "santé",
+      "dispositif médical",
+      "essai",
+      "biologie",
+      "recherche clinique"
+    ],
+    "sources_preferees": [
+      "BOFIP",
+      "LEGIFRANCE",
+      "AGENCE"
+    ],
+    "seuil_criticite_min": "Important"
+  },
+  {
+    "consultant_id": "CII_PME",
+    "nom_fictif": "Élodie Martin",
+    "pole": "Innovation des PME",
+    "description_metier": "Profil fictif orienté CII et accompagnement des PME pour les dépenses d'innovation, les prototypes et les justificatifs associés.",
+    "mots_cles_prioritaires": [
+      "CII",
+      "PME",
+      "innovation",
+      "prototype",
+      "installation pilote",
+      "nouveau produit"
+    ],
+    "sources_preferees": [
+      "BOFIP",
+      "LEGIFRANCE",
+      "AGENCE"
+    ],
+    "seuil_criticite_min": "Important"
+  },
+  {
+    "consultant_id": "CONTROLE_FISCAL",
+    "nom_fictif": "Hugo Petit",
+    "pole": "Sécurisation fiscale",
+    "description_metier": "Profil fictif spécialisé dans les procédures de contrôle, la justification des dépenses, les rescrits et la doctrine fiscale.",
+    "mots_cles_prioritaires": [
+      "contrôle fiscal",
+      "justificatif",
+      "rescrit",
+      "redressement",
+      "doctrine fiscale",
+      "sous-traitance",
+      "agrément"
+    ],
+    "sources_preferees": [
+      "BOFIP",
+      "LEGIFRANCE"
+    ],
+    "seuil_criticite_min": "Critique"
+  }
+]

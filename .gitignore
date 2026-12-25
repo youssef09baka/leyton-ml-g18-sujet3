@@ -6,6 +6,8 @@ venv/
 .env
 *.key
 models/
+*.joblib
+*.pkl
 *.bin
 *.pt
 *.onnx

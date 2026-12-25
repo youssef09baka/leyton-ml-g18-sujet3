@@ -172,7 +172,16 @@ Référentiel de profils de routage fictifs ; aucune identité de consultant ré
 | `code_profil` | TEXT | NOT NULL, UNIQUE ; l’un de `CIR_IT_IA`, `CIR_BIOTECH_SANTE`, `CII_PME`, `CONTROLE_FISCAL`. |
 | `libelle` | TEXT | NOT NULL ; nom lisible du profil fictif. |
 | `description` | TEXT | Description anonymisée des domaines de veille. |
+| `pole` | TEXT | NOT NULL ; pôle métier fictif du profil. |
+| `mots_cles_prioritaires_json` | TEXT | NOT NULL ; liste JSON de mots-clés prioritaires. |
+| `sources_preferees_json` | TEXT | NOT NULL ; liste JSON limitée à `BOFIP`, `LEGIFRANCE`, `AGENCE`. |
+| `seuil_criticite_min` | TEXT | NOT NULL, CHECK parmi `Important`, `Critique`. |
 | `actif` | INTEGER | NOT NULL, défaut 1, CHECK 0/1. |
+
+Dans `data/consultants.json`, `consultant_id` correspond à `code_profil`,
+`nom_fictif` à `libelle` et `description_metier` à `description`. Les listes
+`mots_cles_prioritaires` et `sources_preferees` sont sérialisées en JSON dans
+les colonnes suffixées `_json` afin de conserver les métadonnées de routage.
 
 #### `alertes`
 

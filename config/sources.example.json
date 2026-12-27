@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "schema": {
+    "id": "string",
+    "nom": "string",
+    "type": ["web", "pdf", "api", "rss", "replay"],
+    "enabled": "boolean",
+    "url": "string",
+    "path": "string",
+    "frequence": [
+      "quotidien",
+      "hebdomadaire",
+      "mensuel",
+      "trimestriel",
+      "annuel"
+    ],
+    "statut_reglementaire": [
+      "EN_VIGUEUR",
+      "ADOPTE_A_VENIR",
+      "PROJET_PROSPECTIF"
+    ],
+    "robots_check": "boolean",
+    "cgu_verifiees": "boolean",
+    "selector_css": "string"
+  },
+  "sources": [
+    {
+      "id": "web-a-verifier",
+      "nom": "Source web fictive à valider",
+      "type": "web",
+      "enabled": false,
+      "url": "https://example.invalid/a-verifier",
+      "path": "",
+      "frequence": "hebdomadaire",
+      "statut_reglementaire": "PROJET_PROSPECTIF",
+      "robots_check": false,
+      "cgu_verifiees": false,
+      "selector_css": "",
+      "commentaire": "À vérifier manuellement ; exemple fictif, collecte désactivée."
+    },
+    {
+      "id": "pdf-a-verifier",
+      "nom": "Document PDF fictif à valider",
+      "type": "pdf",
+      "enabled": false,
+      "url": "",
+      "path": "data/raw/pdfs/document-a-verifier.pdf",
+      "frequence": "mensuel",
+      "statut_reglementaire": "ADOPTE_A_VENIR",
+      "robots_check": false,
+      "cgu_verifiees": false,
+      "selector_css": "",
+      "commentaire": "À vérifier manuellement ; aucun PDF n'est fourni."
+    },
+    {
+      "id": "api-publique-a-verifier",
+      "nom": "API publique à valider",
+      "type": "api",
+      "enabled": false,
+      "url": "",
+      "path": "",
+      "frequence": "quotidien",
+      "statut_reglementaire": "EN_VIGUEUR",
+      "robots_check": false,
+      "cgu_verifiees": false,
+      "selector_css": "",
+      "commentaire": "À vérifier manuellement ; endpoints et droits à configurer dans .env."
+    }
+  ]
+}

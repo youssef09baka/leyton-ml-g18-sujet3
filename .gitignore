@@ -20,3 +20,6 @@ models/
 .DS_Store
 .vscode/
 .idea/
+config/sources.json
+data/raw/snapshots/
+data/raw/pdfs/*.pdf

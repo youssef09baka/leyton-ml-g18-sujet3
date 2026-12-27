@@ -128,6 +128,26 @@ _SCHEMA = (
     )
     """,
     """
+    CREATE TABLE IF NOT EXISTS source_sync_state (
+        source_id TEXT PRIMARY KEY,
+        type_source TEXT NOT NULL,
+        frequence TEXT NOT NULL,
+        last_checked_at TEXT,
+        last_success_at TEXT,
+        last_status TEXT CHECK (
+            last_status IN (
+                'OK', 'NOT_MODIFIED', 'SKIPPED', 'BLOCKED', 'ERROR'
+            )
+        ),
+        etag TEXT,
+        last_modified TEXT,
+        last_content_hash TEXT,
+        consecutive_failures INTEGER NOT NULL DEFAULT 0
+            CHECK (consecutive_failures >= 0),
+        last_error TEXT
+    )
+    """,
+    """
     CREATE INDEX IF NOT EXISTS idx_document_versions_document_numero
         ON document_versions(document_id, numero_version)
     """,

@@ -2,6 +2,8 @@
 requests
 feedparser
 beautifulsoup4
+# pypdf est en Python pur et ne nécessite pas d’exécutable système.
+pypdf
 python-dotenv
 
 # Base & Data

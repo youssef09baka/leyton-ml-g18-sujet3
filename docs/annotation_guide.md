@@ -177,3 +177,6 @@ diff_id,source,date_publication,texte_avant,texte_apres,criticite,consultants_ci
 
 Utiliser l’encodage UTF-8 et conserver le contenu textuel source sans
 reformulation dans `texte_avant` et `texte_apres`.
+Un lot exporté par l’outil d’Active Learning laisse `annotateur` vide par
+défaut : il doit être assigné avant l’annotation. Le champ peut être
+prérempli avec l’identifiant convenu lorsque le lot est attribué à l’avance.

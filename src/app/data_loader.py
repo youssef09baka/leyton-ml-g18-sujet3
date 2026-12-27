@@ -317,3 +317,64 @@ def load_alerts(
     if alertes_sqlite is not None:
         return alertes_sqlite, True
     return _charger_demo(), False
+
+
+def load_syntheses(db_path: str | Path | None = None) -> pd.DataFrame:
+    """Charge les synthèses persistées pour l’onglet dédié du tableau de bord."""
+    chemin = _chemin_base(db_path)
+    if not chemin.is_file():
+        return pd.DataFrame(
+            columns=[
+                "id",
+                "periode_debut",
+                "periode_fin",
+                "date_generation",
+                "contenu",
+                "citations_json",
+                "statut_validation",
+                "version_generateur",
+            ]
+        )
+    connexion = sqlite3.connect(str(chemin))
+    try:
+        tables = {
+            ligne[0]
+            for ligne in connexion.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            )
+        }
+        if "syntheses" not in tables:
+            return pd.DataFrame(columns=[
+                "id",
+                "periode_debut",
+                "periode_fin",
+                "date_generation",
+                "contenu",
+                "citations_json",
+                "statut_validation",
+                "version_generateur",
+            ])
+        connexion.row_factory = sqlite3.Row
+        lignes = connexion.execute(
+            """
+            SELECT id, periode_debut, periode_fin, date_generation, contenu,
+                   citations_json, statut_validation, version_generateur
+            FROM syntheses
+            ORDER BY date_generation DESC, id DESC
+            """
+        ).fetchall()
+        return pd.DataFrame(
+            [dict(ligne) for ligne in lignes],
+            columns=[
+                "id",
+                "periode_debut",
+                "periode_fin",
+                "date_generation",
+                "contenu",
+                "citations_json",
+                "statut_validation",
+                "version_generateur",
+            ],
+        )
+    finally:
+        connexion.close()

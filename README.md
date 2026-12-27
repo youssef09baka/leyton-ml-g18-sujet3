@@ -93,6 +93,47 @@ et les URLs officielles doivent être validées avant toute connexion. Pour
 PyTorch, choisir une installation compatible avec le matériel et
 l’environnement cible si la configuration standard ne convient pas.
 
+## Exécution locale
+
+Le pipeline est un orchestrateur **hors ligne en rejeu** du corpus JSON ; la
+collecte en ligne est gérée séparément par `src/ingestion/collector.py`.
+Exemple de rejeu fictif avec génération d’un brouillon de synthèse (les bornes
+de publication sont déduites de la base si elles ne sont pas précisées) :
+
+```bash
+python -m src.pipeline \
+  --corpus data/raw/sample_corpus_fictif.json \
+  --db-path data/veille.db \
+  --generate-synthesis \
+  --reports-dir reports
+```
+
+La CLI expose également `--model-path`, `--method tfidf|embedding`,
+`--threshold`, `--date-debut` et `--date-fin` ; les deux dates de synthèse
+sont inclusives. Consulter `python -m src.pipeline --help` pour le détail.
+Le tableau de bord se lance avec :
+
+```bash
+streamlit run src/app/dashboard.py
+```
+
+L’expérience CamemBERT optionnelle est documentée dans
+[`docs/camembert_kaggle.md`](docs/camembert_kaggle.md) et s’exécute avec le
+module [`src/ml/camembert_kaggle.py`](src/ml/camembert_kaggle.py), par exemple :
+
+```bash
+python -m src.ml.camembert_kaggle \
+  --input data/processed/annotations.csv \
+  --output-dir reports \
+  --model-dir models/camembert \
+  --seed 42 \
+  --max-fpr 0.05
+```
+
+CamemBERT exige un jeu annoté suffisamment grand et un accès autorisé aux
+poids/tokenizer ; ne pas l’exécuter sur les exemples fictifs pour tirer une
+conclusion de performance industrielle.
+
 ## Feuille de route
 
 | Jalon | Objectif |

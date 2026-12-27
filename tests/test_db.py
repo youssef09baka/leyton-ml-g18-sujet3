@@ -130,10 +130,19 @@ def test_seed_corpus_charge_tous_les_exemples_sans_ecraser(tmp_path: Path) -> No
         textes = connexion.execute(
             "SELECT COUNT(*) FROM changements WHERE texte_avant IS NOT NULL AND texte_apres IS NOT NULL"
         ).fetchone()[0]
+        citations_invalides = connexion.execute(
+            """
+            SELECT COUNT(*)
+            FROM alertes a
+            JOIN changements ch ON ch.id = a.changement_id
+            WHERE instr(ch.texte_apres, a.texte_cite) = 0
+            """
+        ).fetchone()[0]
     assert nombre_documents == nombre_exemples
     assert nombre_versions == nombre_exemples * 2
     assert changements[0] == nombre_exemples
     assert textes == nombre_exemples
+    assert citations_invalides == 0
     assert nombre_alertes == sum(
         len(exemple["consultants_cibles"]) for exemple in donnees["exemples"]
     )

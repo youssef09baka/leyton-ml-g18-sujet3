@@ -454,7 +454,7 @@ def seed_sample_corpus(json_path: Chemin, db_path: Chemin = DB_PATH) -> int:
                             int(consultant[0]),
                             exemple["criticite"],
                             float(score),
-                            texte_cite,
+                            exemple["texte_cite"],
                             f"Exemple fictif : {exemple['titre']}",
                             maintenant,
                         ),

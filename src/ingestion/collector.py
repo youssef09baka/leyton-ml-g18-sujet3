@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Literal, Mapping, Sequence
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from dotenv import load_dotenv
@@ -92,6 +92,15 @@ def _empreinte(texte: str) -> str:
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
 
 
+def _url_http_valide(url: str) -> bool:
+    """Vérifie qu’une URL de publication utilise HTTP(S) et un hôte."""
+    try:
+        analysee = urlparse(url.strip())
+    except ValueError:
+        return False
+    return analysee.scheme.lower() in {"http", "https"} and bool(analysee.netloc)
+
+
 def _publication_depuis_mapping(
     valeur: Publication | Mapping[str, Any],
 ) -> Publication:
@@ -123,6 +132,8 @@ def _publication_depuis_mapping(
             ) from erreur
     if not publication.source.strip() or not publication.url.strip():
         raise ValueError("La source et l’URL d’une publication sont obligatoires.")
+    if not _url_http_valide(publication.url):
+        raise ValueError("L’URL d’une publication doit être une URL HTTP(S) valide.")
     return publication
 
 
@@ -360,6 +371,8 @@ def fetch_rss_feed(
     if not feed_url.strip():
         LOGGER.warning("Flux RSS ignoré : URL non configurée.")
         return []
+    if not _url_http_valide(feed_url):
+        raise ValueError("L’URL du flux RSS doit être une URL HTTP(S) valide.")
     reponse = _requete_avec_reprises(
         lambda: requests.get(
             feed_url,
@@ -489,7 +502,7 @@ def ingest_from_json(
     json_path: str | Path,
     db_path: str | Path | None = None,
 ) -> list[IngestionResult]:
-    """Rejoue hors ligne un corpus JSON, en versionnant avant puis après."""
+    """Rejoue idempotemment un corpus JSON, en versionnant avant puis après."""
     with Path(json_path).open("r", encoding="utf-8") as fichier:
         donnees: Any = json.load(fichier)
     if isinstance(donnees, list):
@@ -517,9 +530,29 @@ def ingest_from_json(
         avant = exemple.get("texte_avant")
         apres = exemple.get("texte_apres")
         if avant is not None:
+            contenu_avant = str(avant)
+            contenu_apres = str(apres) if apres is not None else None
+            derniere_empreinte = _empreinte_derniere_version(
+                str(champs["url"] or ""),
+                db_path,
+            )
+            empreinte_avant = _empreinte(_normaliser(contenu_avant))
+            empreinte_apres = (
+                _empreinte(_normaliser(contenu_apres))
+                if contenu_apres is not None
+                else None
+            )
+            if derniere_empreinte == empreinte_apres and empreinte_apres is not None:
+                continue
+            if derniere_empreinte not in {None, empreinte_avant}:
+                raise ValueError(
+                    f"Le replay de l’exemple {index} ne correspond pas à la "
+                    "dernière version persistée ; aucune version historique "
+                    "n’est rejouée."
+                )
             resultats.append(
                 ingest_document(
-                    {**champs, "contenu": str(avant)}, db_path
+                    {**champs, "contenu": contenu_avant}, db_path
                 )
             )
         if apres is not None:
@@ -538,6 +571,29 @@ def ingest_from_json(
                 ingest_document({**champs, "contenu": str(contenu)}, db_path)
             )
     return resultats
+
+
+def _empreinte_derniere_version(
+    url: str,
+    db_path: str | Path | None,
+) -> str | None:
+    """Retourne l’empreinte du contenu courant d’une URL si elle existe."""
+    connexion = _connexion(db_path)
+    try:
+        ligne = connexion.execute(
+            """
+            SELECT dv.empreinte_contenu
+            FROM documents AS d
+            JOIN document_versions AS dv ON dv.document_id = d.id
+            WHERE d.url = ?
+            ORDER BY dv.numero_version DESC
+            LIMIT 1
+            """,
+            (url,),
+        ).fetchone()
+        return str(ligne[0]) if ligne is not None else None
+    finally:
+        connexion.close()
 
 
 def collect_live(db_path: str | Path | None = None) -> dict[str, list[IngestionResult]]:

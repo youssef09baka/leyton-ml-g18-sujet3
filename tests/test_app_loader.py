@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import sqlite3
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 from src.app.data_loader import COLONNES_ALERTES, load_alerts
@@ -131,3 +134,39 @@ def test_base_existante_sans_tables_utilise_le_jeu_de_demo(
 
     assert source_sqlite is False
     assert len(alertes) == 8
+
+
+def test_dashboard_s_importe_quand_sys_path_pointe_sur_src_app(
+    tmp_path: Path,
+) -> None:
+    """Le script Streamlit initialise ses imports depuis src/app."""
+    racine = Path(__file__).resolve().parents[1]
+    script = """
+import sys
+from pathlib import Path
+racine = Path(sys.argv[1]).resolve()
+sys.path[:] = [
+    entree for entree in sys.path
+    if not entree or Path(entree).resolve() != racine
+]
+sys.path.insert(0, str(racine / "src" / "app"))
+import runpy
+runpy.run_path(
+    str(racine / "src" / "app" / "dashboard.py"),
+    run_name="dashboard_import_probe",
+)
+import src.app.dashboard
+"""
+    environnement = os.environ.copy()
+    environnement["PYTHONDONTWRITEBYTECODE"] = "1"
+    environnement.pop("PYTHONPATH", None)
+    resultat = subprocess.run(
+        [sys.executable, "-c", script, str(racine)],
+        cwd=tmp_path,
+        env=environnement,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert resultat.returncode == 0, resultat.stderr

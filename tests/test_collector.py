@@ -82,6 +82,22 @@ def test_dedoublonnage_par_contenu_normalise(db_path: Path) -> None:
     assert _compter(db_path, "document_versions") == 1
 
 
+@pytest.mark.parametrize("url", ["javascript:alert(1)", "data:text/plain,faux"])
+def test_url_non_http_est_refusee_a_l_ingestion(db_path: Path, url: str) -> None:
+    """Le collecteur n’enregistre pas d’URL non HTTP(S)."""
+    with pytest.raises(ValueError, match="URL HTTP"):
+        collector.ingest_document(
+            {"source": "SOURCE_FICTIVE", "url": url, "contenu": "Texte fictif."},
+            db_path,
+        )
+
+
+def test_flux_rss_non_http_est_refuse_avant_requete() -> None:
+    """Une URL de flux dangereuse est rejetée avant tout accès réseau."""
+    with pytest.raises(ValueError, match="URL HTTP"):
+        collector.fetch_rss_feed("javascript:alert(1)", "SOURCE_FICTIVE")
+
+
 def test_une_modification_cree_une_paire_de_versions(db_path: Path) -> None:
     """Un contenu modifié crée la version suivante et retourne les deux IDs."""
     avant = collector.ingest_document(

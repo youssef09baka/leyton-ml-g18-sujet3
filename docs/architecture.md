@@ -8,10 +8,9 @@ juridique ni à la décision du consultant. Chaque changement, alerte et éléme
 de synthèse doit conserver une référence vérifiable à la publication, à son
 URL, à sa date de publication et au passage exact concerné.
 
-Les URL, interfaces, droits d’accès et modalités de collecte doivent être
-validés dans `docs/metier_cir_cii.md` avant activation. Ce fichier métier
-n’étant pas encore présent, toutes les adresses de flux/API sont à renseigner
-et à valider ; aucune adresse n’est présumée ici.
+Les URL, interfaces, droits d’accès et modalités de collecte sont décrits dans
+`docs/metier_cir_cii.md` et doivent être validés avant activation. Les URL
+d’exemple ne désignent aucune source réelle.
 
 ## Vue d’ensemble
 
@@ -231,14 +230,15 @@ Synthèse périodique et références de citation associées.
 | --- | --- | --- |
 | `id` | INTEGER | Clé primaire. |
 | `periode_debut` | TEXT | NOT NULL ; début inclus de la période, ISO 8601. |
-| `periode_fin` | TEXT | NOT NULL ; fin exclue de la période, ISO 8601. |
+| `periode_fin` | TEXT | NOT NULL ; fin incluse de la période, ISO 8601. |
 | `date_generation` | TEXT | NOT NULL ; horodatage ISO 8601 UTC. |
 | `contenu` | TEXT | NOT NULL ; texte de la synthèse. |
-| `citations_json` | TEXT | NOT NULL ; tableau JSON de citations, chacune avec `document_id`, `version_id`, `source`, `url`, `date_publication` et `texte_exact`. |
+| `citations_json` | TEXT | NOT NULL ; citations avec `changement_id`, `alerte_ids`, `consultants_cibles`, `criticite`, `document_id`, `version_id`, `titre`, `source`, `url`, `date_publication` et `texte_cite`. |
 | `statut_validation` | TEXT | NOT NULL, défaut `BROUILLON`, CHECK parmi `BROUILLON`, `A_VALIDER`, `VALIDEE`, `REJETEE`. |
 | `version_generateur` | TEXT | Nullable ; version du code/modèle ayant produit le brouillon. |
 
-Le texte exact de chaque citation doit être une sous-chaîne de la version
+La période est inclusive : `date_debut <= date_publication <= date_fin`.
+Le texte exact de chaque citation (`texte_cite`) doit être une sous-chaîne de la version
 indiquée. La relation aux documents/versions portée par `citations_json` est
 validée par l’application à la lecture/écriture ; ces identifiants JSON ne sont
 pas des clés étrangères SQLite.
